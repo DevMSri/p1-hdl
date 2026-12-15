@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+
+# Simulation
+sim_build/
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# FPGA build outputs
+build/
+*.bit
+*.config
+
+# VerilogEval answers:
+answers/

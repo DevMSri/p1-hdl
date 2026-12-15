@@ -1,0 +1,46 @@
+name: sim
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Set up OSS CAD Suite
+        uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install cocotb cocotbext-uart pytest pyserial hypothesis sortedcontainers
+
+      - name: Lint blinky
+        run: |
+          verilator --lint-only -Wall \
+            -Wno-DECLFILENAME \
+            -Wno-PROCASSINIT \
+            --top-module top rtl/blinky.v
+
+      - name: Lint counter
+        run: |
+          verilator --lint-only -Wall \
+            --top-module counter rtl/counter.v
+
+      - name: Run cocotb tests
+        run: |
+          pytest -v tests/
