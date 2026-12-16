@@ -19,3 +19,6 @@ build/
 
 # VerilogEval answers:
 answers/
+
+# VS
+.vscode/
